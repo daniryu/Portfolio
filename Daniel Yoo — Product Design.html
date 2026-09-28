@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daniel Yoo — Product Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8f8f8; --ink:#17181b; --muted:#928c88; --teal:#16b3ad; --pink:#ef3f6b;
+    --card:#f8f8f8; --line:rgba(0,0,0,.1); --edge:80px; --content-left:290px;
+  }
+  
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:'Ubuntu',sans-serif;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  nav{
+    position:fixed; top:env(safe-area-inset-top,0px); left:0; right:0; z-index:80;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:28px var(--edge); font-size:15px; color:var(--muted);
+  }
+  nav a{padding:6px 2px; transition:color .2s;}
+  nav a:hover, nav a:focus-visible{color:var(--ink);}
+  .nav-right{display:flex; gap:38px;}
+
+  /* ---- SCENE: dissolve transition between home and works ---- */
+  #scene{position:relative; height:200vh;}
+  #home, #works-ghost{
+    position:fixed; top:0; left:0; width:100%; height:100vh;
+    display:flex; align-items:center; will-change:opacity;
+  }
+  #home{padding-left:190px; padding-right:48px; z-index:2;}
+  #home .hero{max-width:920px;}
+  .eyebrow{color:var(--muted); font-size:20px; margin:0 0 6px; font-weight:400;}
+  .eyebrow b{color:var(--teal); font-weight:500;}
+  h1.headline{font-size:clamp(32px,5vw,58px); line-height:1.14; margin:0; font-weight:700;}
+  h1.headline .art{color:var(--pink);}
+  h1.headline .paint{color:var(--teal);}
+
+  #works-ghost{
+    z-index:3; background:var(--bg); opacity:0; pointer-events:none;
+    padding:90px var(--edge) 0; align-items:flex-start;
+    display:grid; grid-template-columns:200px 1fr; gap:24px;
+  }
+  #works-ghost.hidden{display:none;}
+
+  /* ---- WORKS (real, normal flow, appears once scene ends) ---- */
+  #works{
+    position:relative; z-index:1; background:var(--bg);
+    padding:90px var(--edge) 140px;
+    display:grid; grid-template-columns:200px 1fr; gap:24px;
+  }
+  .works-brand{position:sticky; top:120px; align-self:start; height:fit-content;}
+  .works-brand .who{color:var(--muted); font-size:16px; margin:0 0 4px;}
+  .works-brand .role{font-size:26px; font-weight:700; margin:0;}
+  .works-brand .role .r{color:var(--pink);}
+  .dots{position:fixed; top:130px; right:48px; display:flex; flex-direction:column; gap:14px; z-index:5;}
+  .dots span{width:8px; height:8px; border-radius:50%; background:var(--line); transition:background .3s, transform .3s;}
+  .dots span.active{background:var(--ink); transform:scale(1.3);}
+
+  .worklist{display:flex; flex-direction:column; gap:36px; max-width:1030px;}
+  .wbox{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    height:78vh; min-height:420px; position:relative; overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease;
+    display:flex; align-items:flex-end; padding:26px;
+  }
+  .wbox.live{cursor:pointer;}
+  .wbox.live:hover, .wbox.live:focus-visible{transform:translateY(-6px); box-shadow:0 26px 48px rgba(0,0,0,.12);}
+  .wbox.live:hover .fill, .wbox.live:focus-visible .fill{transform:scale(1.04);}
+  .wbox.live:hover .caption, .wbox.live:focus-visible .caption{opacity:1; transform:translateY(0);}
+  .fill{position:absolute; inset:0; background:var(--card); border:1px solid var(--line); transition:transform .5s ease;}
+  .wbox.soft .fill{opacity:.7;}
+  .caption{position:relative; z-index:2; opacity:0; transform:translateY(8px); transition:.3s;}
+  .caption h3{margin:0; font-size:19px; font-weight:500;}
+  .caption p{margin:4px 0 0; color:var(--muted); font-size:13px;}
+  .soft .caption{opacity:1; transform:none;}
+  .tag{position:absolute; top:22px; left:22px; z-index:2; font-size:11px; color:var(--muted); background:var(--bg); padding:4px 10px; border-radius:20px;}
+
+  /* ---- PROJECT VIEW ---- */
+  #project-view{
+    position:fixed; inset:0; z-index:100; background:var(--bg); overflow-y:auto;
+    opacity:0; pointer-events:none; transform:translateY(24px);
+    transition:opacity .45s ease, transform .45s ease;
+  }
+  #project-view.open{opacity:1; pointer-events:auto; transform:translateY(0);}
+  .back-link{position:fixed; top:calc(env(safe-area-inset-top,0px) + 110px); left:var(--edge); color:var(--muted); z-index:5; font-size:15px;}
+  .back-link:hover{color:var(--ink);}
+  .proj-sidebar{
+    position:fixed; top:190px; left:var(--edge); display:flex; flex-direction:column; gap:14px; font-size:15px;
+  }
+  .proj-sidebar a{color:var(--muted); transition:color .2s;}
+  .proj-sidebar a.active, .proj-sidebar a:hover{color:var(--pink);}
+  .proj-content{max-width:840px; margin:0 190px 0 var(--content-left); padding:190px 0 140px;}
+  .proj-content h1{font-size:clamp(26px,3.6vw,38px); margin:0 0 44px; font-weight:700;}
+  .proj-content .wbox{margin-bottom:26px;}
+  .proj-content section{margin-bottom:80px; scroll-margin-top:120px;}
+  .proj-content h2{font-size:14px; letter-spacing:.02em; color:var(--muted); font-weight:500; margin:0 0 16px;}
+  .proj-content p{line-height:1.7; font-size:16px; margin:0 0 16px; max-width:62ch; font-weight:400;}
+  .cardmock{display:flex; gap:16px; margin:24px 0; flex-wrap:wrap;}
+  .token{width:110px; height:154px; border-radius:12px; border:1px solid var(--line);
+    background:var(--card); box-shadow:0 10px 24px rgba(0,0,0,.06); position:relative; overflow:hidden;}
+  .token::before{content:""; position:absolute; inset:10px 10px auto; height:56px; border-radius:8px;}
+  .token.c1::before{background:#ffd7de;} .token.c2::before{background:#cdf3ee;}
+  .token.c3::before{background:#ffe9bd;} .token.c4::before{background:#dcd6ff;}
+
+  @media (max-width:900px){
+    nav{padding:20px 24px;} #home{padding-left:24px;}
+    #works, #works-ghost{grid-template-columns:1fr; padding-left:24px; padding-right:24px;}
+    .works-brand{position:relative; top:0;}
+    .dots{display:none;}
+    .proj-sidebar{display:none;}
+    .proj-content{margin:0; padding:150px 24px 100px;}
+    .back-link{left:24px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" id="navHome">Home</a>
+  <div class="nav-right">
+    <a href="#works" id="navWorks">Works</a>
+    <a href="#" id="navProjects">Projects</a>
+    <a href="#works" id="navGallery">Gallery</a>
+  </div>
+</nav>
+
+<div id="scene">
+  <section id="home">
+    <div class="hero" id="heroText">
+      <p class="eyebrow">Hey! I'm <b>Daniel</b> and-</p>
+      <h1 class="headline">Product Design is my <span class="art">artform</span>.<br>Like <span class="paint">{Paint}</span> on Canvas</h1>
+    </div>
+  </section>
+
+  <div id="works-ghost" aria-hidden="true">
+    <div class="works-brand">
+      <p class="who">Daniel Yoo</p>
+      <p class="role">Product Design<span class="r">r</span></p>
+    </div>
+    <div class="worklist">
+      <div class="wbox">
+        <div class="fill"></div>
+        <div class="caption"><h3>Riftbound TCG Custom Token Cards</h3><p>Card game · Illustration system</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="works">
+  <div class="works-brand">
+    <p class="who">Daniel Yoo</p>
+    <p class="role">Product Design<span class="r">r</span></p>
+  </div>
+
+  <div class="worklist" id="worklist">
+    <div class="wbox live" id="firstCard" tabindex="0" role="button" aria-label="Open Riftbound TCG Custom Token Cards case study">
+      <div class="fill"></div>
+      <div class="caption"><h3>Riftbound TCG Custom Token Cards</h3><p>Card game · Illustration system</p></div>
+    </div>
+    <div class="wbox soft">
+      <div class="fill"></div>
+      <span class="tag">In progress</span>
+      <div class="caption"><h3>Lumen Smart Home App</h3><p>Mobile · Interaction design</p></div>
+    </div>
+    <div class="wbox soft">
+      <div class="fill"></div>
+      <span class="tag">In progress</span>
+      <div class="caption"><h3>Transit Wayfinding System</h3><p>Systems · Signage</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="dots" id="dots">
+  <span class="active"></span><span></span><span></span>
+</div>
+
+<div id="project-view" aria-hidden="true">
+  <a class="back-link" id="backBtn">↩ Back</a>
+  <aside class="proj-sidebar">
+    <a href="#intro" class="active">Intro</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#process">Process</a>
+    <a href="#reflection">Reflection</a>
+  </aside>
+  <div class="proj-content">
+    <h1>Riftbound TCG Custom Token Cards</h1>
+
+    <section id="intro">
+      <div class="wbox soft"><div class="fill"></div></div>
+      <div class="wbox soft"><div class="fill"></div></div>
+      <h2>Intro</h2>
+      <p>Riftbound is a fan-made trading card game built around resource tokens that players shuffle, tap, and stack throughout a match. This project set out to design a full token card system that felt as considered as the main deck itself.</p>
+    </section>
+
+    <section id="problem">
+      <h2>Problem</h2>
+      <p>Early prototypes used plain paper counters for tokens. Playtesters kept losing track of which token belonged to which effect, and the mismatched look pulled attention away from the main cards during play.</p>
+    </section>
+
+    <section id="solution">
+      <h2>Solution</h2>
+      <p>I designed a token family that mirrors the main card frame at a smaller scale, using color-coded bands so each token type reads instantly from across the table, even upside down.</p>
+      <div class="cardmock">
+        <div class="token c1"></div>
+        <div class="token c2"></div>
+        <div class="token c3"></div>
+        <div class="token c4"></div>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2>Process</h2>
+      <p>Starting from grayscale layout sketches, I ran two rounds of print-and-play tests, adjusting corner radius, icon size, and stock weight based on how easily players could sort tokens by feel alone.</p>
+    </section>
+
+    <section id="reflection">
+      <h2>Reflection</h2>
+      <p>Small components carry a lot of a game's personality. Getting the tokens right did more for the table experience than another pass on the hero cards would have.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+  const vh = () => window.innerHeight;
+  const home = document.getElementById('home');
+  const ghost = document.getElementById('works-ghost');
+  const worksSec = document.getElementById('works');
+  const dots = document.querySelectorAll('#dots span');
+  const boxes = document.querySelectorAll('#worklist .wbox');
+
+  function onScroll(){
+    const y = window.scrollY, v = vh();
+    // Phase A (0..v): home dissolves out. Phase B (v..2v): ghost works dissolves in.
+    const homeOpacity = 1 - Math.min(Math.max(y / v, 0), 1);
+    const ghostOpacity = Math.min(Math.max((y - v) / v, 0), 1);
+    home.style.opacity = homeOpacity;
+    home.style.transform = `scale(${1 - (1-homeOpacity)*0.04})`;
+
+    if (y >= 2*v){
+      ghost.classList.add('hidden');
+    } else {
+      ghost.classList.remove('hidden');
+      ghost.style.opacity = ghostOpacity;
+    }
+
+    let activeIdx = 0, best = Infinity;
+    boxes.forEach((b,i)=>{
+      const r = b.getBoundingClientRect();
+      const d = Math.abs(r.top - v*0.25);
+      if(d < best){ best = d; activeIdx = i; }
+    });
+    dots.forEach((d,i)=>d.classList.toggle('active', i===activeIdx));
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  const projectView = document.getElementById('project-view');
+  function openProject(){
+    projectView.classList.add('open');
+    projectView.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    window.scrollTo({top:0});
+  }
+  function closeProject(){
+    projectView.classList.remove('open');
+    projectView.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  document.getElementById('firstCard').addEventListener('click', openProject);
+  document.getElementById('firstCard').addEventListener('keydown', e=>{ if(e.key==='Enter') openProject(); });
+  document.getElementById('navProjects').addEventListener('click', e=>{ e.preventDefault(); openProject(); });
+  document.getElementById('backBtn').addEventListener('click', closeProject);
+
+  document.getElementById('navHome').addEventListener('click', e=>{
+    e.preventDefault(); closeProject(); window.scrollTo({top:0, behavior:'smooth'});
+  });
+  ['navWorks','navGallery'].forEach(id=>{
+    document.getElementById(id).addEventListener('click', e=>{
+      e.preventDefault(); closeProject();
+      worksSec.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  const sideLinks = document.querySelectorAll('.proj-sidebar a');
+  const sections = document.querySelectorAll('.proj-content section');
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        sideLinks.forEach(l=>l.classList.remove('active'));
+        const link = document.querySelector(`.proj-sidebar a[href="#${en.target.id}"]`);
+        if(link) link.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-40% 0px -50% 0px'});
+  sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daniel Yoo — Product Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav>
+    <a href="#home" id="navHome">Home</a>
+    <div class="nav-right">
+      <a href="#works" id="navWorks">Works</a>
+      <a href="#" id="navProjects">Projects</a>
+      <a href="#works" id="navGallery">Gallery</a>
+    </div>
+  </nav>
+
+  <div id="scene">
+    <section id="home">
+      <div class="hero" id="heroText">
+        <p class="eyebrow">Hey! I'm <b>Daniel</b> and-</p>
+        <h1 class="headline">Product Design is my <span class="art">artform</span>.<br>Like <span class="paint">{Paint}</span> on Canvas</h1>
+      </div>
+    </section>
+
+    <div id="works-ghost" aria-hidden="true">
+      <div class="works-brand">
+        <p class="who">Daniel Yoo</p>
+        <p class="role">Product Design<span class="r">r</span></p>
+      </div>
+      <div class="worklist">
+        <div class="wbox">
+          <div class="fill"></div>
+          <div class="caption">
+            <h3>Riftbound TCG Custom Token Cards</h3>
+            <p>Card game · Illustration system</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="works-brand">
+      <p class="who">Daniel Yoo</p>
+      <p class="role">Product Design<span class="r">r</span></p>
+    </div>
+
+    <div class="worklist" id="worklist">
+      <div class="wbox live" id="firstCard" tabindex="0" role="button" aria-label="Open Riftbound TCG Custom Token Cards case study">
+        <div class="fill"></div>
+        <div class="caption">
+          <h3>Riftbound TCG Custom Token Cards</h3>
+          <p>Card game · Illustration system</p>
+        </div>
+      </div>
+      <div class="wbox soft">
+        <div class="fill"></div>
+        <span class="tag">In progress</span>
+        <div class="caption">
+          <h3>Lumen Smart Home App</h3>
+          <p>Mobile · Interaction design</p>
+        </div>
+      </div>
+      <div class="wbox soft">
+        <div class="fill"></div>
+        <span class="tag">In progress</span>
+        <div class="caption">
+          <h3>Transit Wayfinding System</h3>
+          <p>Systems · Signage</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dots" id="dots">
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div id="project-view" aria-hidden="true">
+    <a class="back-link" id="backBtn">↩ Back</a>
+    <aside class="proj-sidebar">
+      <a href="#intro" class="active">Intro</a>
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#process">Process</a>
+      <a href="#reflection">Reflection</a>
+    </aside>
+    <div class="proj-content">
+      <h1>Riftbound TCG Custom Token Cards</h1>
+
+      <section id="intro">
+        <div class="wbox soft"><div class="fill"></div></div>
+        <div class="wbox soft"><div class="fill"></div></div>
+        <h2>Intro</h2>
+        <p>Riftbound is a fan-made trading card game built around resource tokens that players shuffle, tap, and stack throughout a match. This project set out to design a full token card system that felt as considered as the main deck itself.</p>
+      </section>
+
+      <section id="problem">
+        <h2>Problem</h2>
+        <p>Early prototypes used plain paper counters for tokens. Playtesters kept losing track of which token belonged to which effect, and the mismatched look pulled attention away from the main cards during play.</p>
+      </section>
+
+      <section id="solution">
+        <h2>Solution</h2>
+        <p>I designed a token family that mirrors the main card frame at a smaller scale, using color-coded bands so each token type reads instantly from across the table, even upside down.</p>
+        <div class="cardmock">
+          <div class="token c1"></div>
+          <div class="token c2"></div>
+          <div class="token c3"></div>
+          <div class="token c4"></div>
+        </div>
+      </section>
+
+      <section id="process">
+        <h2>Process</h2>
+        <p>Starting from grayscale layout sketches, I ran two rounds of print-and-play tests, adjusting corner radius, icon size, and stock weight based on how easily players could sort tokens by feel alone.</p>
+      </section>
+
+      <section id="reflection">
+        <h2>Reflection</h2>
+        <p>Small components carry a lot of a game's personality. Getting the tokens right did more for the table experience than another pass on the hero cards would have.</p>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
