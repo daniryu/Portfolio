@@ -1,69 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="js-loading">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Daniel Yoo — Product Design</title>
-  <meta name="description" content="Daniel Yoo is a product designer who believes every great product begins with its subject.">
+  <meta name="description" content="Daniel Yoo is a product designer who believes every great product begins with understanding a problem, and telling its story well.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.replace("js-loading","js");</script>
 </head>
 <body>
 
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="#top" class="logo" id="navHome" aria-label="Daniel Yoo — home">
-        <svg viewBox="0 0 40 36" width="40" height="36" aria-hidden="true">
-          <circle cx="12" cy="8" r="6.5" fill="var(--teal)"/>
-          <path d="M3 22.5C3 17 8.5 14 13.5 15.5c3.5 1 5 4.5 5 8.5v9.5c0 1.2-1 2-2.2 1.8C8.5 34 3 29 3 22.5Z" fill="var(--pink)"/>
-          <path d="M21.5 2C31 2 38 9.5 38 18S31 34 21.5 34c-.8 0-1.5-.7-1.5-1.5v-29C20 2.7 20.7 2 21.5 2Z" fill="var(--mint)"/>
-        </svg>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#work" id="navWork">Work</a>
-        <a href="#about" id="navAbout">About</a>
-        <a href="#work" id="navGallery">Gallery</a>
-      </nav>
-    </div>
+    <a href="#top" class="brand intro-in">Daniel Y.</a>
+    <nav class="nav-links intro-in" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#work">Playground</a>
+    </nav>
   </header>
 
   <main id="top">
     <section class="hero wrap" aria-labelledby="heroTitle">
       <h1 class="hero-title" id="heroTitle">
-        <span class="word reveal">Painting</span>
-        <span class="subject-thumb reveal" aria-hidden="true">
-          <img src="images/subject-crop.jpg" alt="" width="480" height="480">
-        </span>
-        <span class="word reveal">Experiences,</span>
+        <span class="word intro-in">Painting</span>
+        <button class="subject-thumb" id="thumb" type="button" aria-label="Replay painting animation">
+          <img src="images/stories/01-fang.jpg" alt="" width="270" height="270">
+          <img src="images/stories/02-crimson.jpg" alt="" width="270" height="270">
+          <img src="images/stories/03-bloom.jpg" alt="" class="on" width="480" height="480">
+          <img src="images/stories/04-tomato.jpg" alt="" width="270" height="270">
+          <img src="images/stories/05-pair.jpg" alt="" width="270" height="270">
+        </button>
+        <span class="word intro-in">Experiences</span>
       </h1>
-      <p class="hero-sub reveal">
-        <span class="teal">starting</span><br>
-        from the <span class="pink">subject</span>.
-      </p>
     </section>
 
-    <section class="intro wrap" id="about" aria-label="About">
-      <p class="intro-lead reveal">
+    <section class="overview wrap" id="about" aria-labelledby="overviewLabel">
+      <p class="eyebrow intro-in" id="overviewLabel">//01. Overview</p>
+      <p class="intro-lead intro-in">
         Hi! my name is <strong class="teal">Daniel</strong>.<br>
-        A <span class="ink">Product designer</span> who believes every great product begins with its <span class="pink">subject</span>.
+        A <span class="ink">Product designer</span> who believes every great product begins with understanding a problem, and telling its story well.
       </p>
-      <div class="intro-body reveal">
-        <p>From paintings to products, great work begins with understanding why a problem exists, and telling its story well.</p>
-        <p>Today I bring that to product design, where every problem has a story worth understanding.</p>
-      </div>
     </section>
 
     <section class="work wrap" id="work" aria-label="Selected work">
       <div class="worklist">
-        <article class="wcard live" id="firstCard" tabindex="0" role="button" aria-label="Open Riftbound TCG Custom Token Cards case study">
-          <div class="fill"></div>
+        <a class="wcard live" href="riftbound.html" data-cursor="Open">
+          <div class="fill"><img src="images/riftbound/sand-soldier.png" alt="" width="936" height="1290" loading="lazy" style="object-position: center 30%"></div>
           <div class="caption">
-            <h3>Riftbound TCG Custom Token Cards</h3>
-            <p>Card game · Illustration system</p>
+            <h3>Riftbound Token Cards</h3>
+            <p>Card game · Product design</p>
           </div>
-        </article>
+        </a>
+        <a class="wcard live" href="dutch-design-week.html" data-cursor="Open">
+          <div class="fill"><img src="images/dutch-design-week/preview.jpg" alt="" width="1430" height="672" loading="lazy"></div>
+          <div class="caption">
+            <h3>Dutch Design Week Redesign</h3>
+            <p>Brand design · Web</p>
+          </div>
+        </a>
         <article class="wcard">
           <div class="fill"></div>
           <div class="caption">
@@ -84,52 +82,7 @@
     </section>
   </main>
 
-  <div id="project-view" aria-hidden="true">
-    <a class="back-link" id="backBtn" href="#work">↩ Back</a>
-    <aside class="proj-sidebar">
-      <a href="#intro" class="active">Intro</a>
-      <a href="#problem">Problem</a>
-      <a href="#solution">Solution</a>
-      <a href="#process">Process</a>
-      <a href="#reflection">Reflection</a>
-    </aside>
-    <div class="proj-content">
-      <h1>Riftbound TCG Custom Token Cards</h1>
-
-      <section id="intro">
-        <div class="wcard"><div class="fill"></div></div>
-        <div class="wcard"><div class="fill"></div></div>
-        <h2>Intro</h2>
-        <p>Riftbound is a fan-made trading card game built around resource tokens that players shuffle, tap, and stack throughout a match. This project set out to design a full token card system that felt as considered as the main deck itself.</p>
-      </section>
-
-      <section id="problem">
-        <h2>Problem</h2>
-        <p>Early prototypes used plain paper counters for tokens. Playtesters kept losing track of which token belonged to which effect, and the mismatched look pulled attention away from the main cards during play.</p>
-      </section>
-
-      <section id="solution">
-        <h2>Solution</h2>
-        <p>I designed a token family that mirrors the main card frame at a smaller scale, using color-coded bands so each token type reads instantly from across the table, even upside down.</p>
-        <div class="cardmock">
-          <div class="token c1"></div>
-          <div class="token c2"></div>
-          <div class="token c3"></div>
-          <div class="token c4"></div>
-        </div>
-      </section>
-
-      <section id="process">
-        <h2>Process</h2>
-        <p>Starting from grayscale layout sketches, I ran two rounds of print-and-play tests, adjusting corner radius, icon size, and stock weight based on how easily players could sort tokens by feel alone.</p>
-      </section>
-
-      <section id="reflection">
-        <h2>Reflection</h2>
-        <p>Small components carry a lot of a game's personality. Getting the tokens right did more for the table experience than another pass on the hero cards would have.</p>
-      </section>
-    </div>
-  </div>
+  <div class="cursor-label" id="cursorLabel" aria-hidden="true"></div>
 
   <script src="script.js"></script>
 </body>

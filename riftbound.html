@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="js-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Riftbound Custom Token Cards — Daniel Yoo</title>
+  <meta name="description" content="Case study: designing custom token unit cards for Riftbound, the League of Legends trading card game, starting with the Sand Soldier.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.replace("js-loading","js");</script>
+</head>
+<body class="case-page">
+
+  <header class="site-header">
+    <a href="index.html" class="brand">Daniel Y.</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Playground</a>
+    </nav>
+  </header>
+
+  <div class="case-rail">
+    <a class="back-link" href="index.html#work">↩ Back</a>
+
+    <nav class="proj-sidebar" aria-label="Case study sections">
+      <a href="#overview" class="active">Overview</a>
+      <a href="#card">The card</a>
+      <a href="#art">Illustration</a>
+    </nav>
+  </div>
+
+  <!-- Draft: Process and What I learned are added once the details are in -->
+  <main class="proj-content case-story">
+    <h1 class="case-title">Riftbound Token Cards</h1>
+
+    <dl class="case-meta">
+      <div><dt>Product</dt><dd>Custom token cards</dd></div>
+      <div><dt>Game</dt><dd>Riftbound TCG</dd></div>
+      <div><dt>First card</dt><dd>Sand Soldier</dd></div>
+      <div><dt>Format</dt><dd>Printed card</dd></div>
+    </dl>
+
+    <figure class="case-figure card-stage">
+      <img src="images/riftbound/sand-soldier.png" alt="Sand Soldier token unit card: a painted armoured soldier in a purple cloak holding a staff against a radiant halo, with Might 2 at the top right and the line They do not rest. They do not hesitate. And they do not yield." width="936" height="1290">
+    </figure>
+
+    <!-- 01 -->
+    <section id="overview" class="chapter">
+      <div class="chapter-head">
+        <div>
+          <h2>//01. Overview</h2>
+          <h3 class="chapter-title">A real card for a unit that only exists mid-game</h3>
+        </div>
+        <div class="chapter-body">
+          <p>Riftbound is the League of Legends trading card game. Some cards don't just play units, they create them mid-game. Azir summons Sand Soldiers, small units that fight alongside him.</p>
+          <p>Tokens like these aren't part of your deck, but they still sit on the table, attack, defend and count toward the board. Players need a card to stand in for each one, showing at a glance what it is and its Might.</p>
+          <p>I designed and made a custom token card for the Sand Soldier, so a unit that only exists mid-game looks as considered as the rest of the deck.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section id="card" class="chapter">
+      <div class="chapter-head">
+        <div>
+          <h2>//02. The card</h2>
+          <h3 class="chapter-title">Read at a glance, across the table</h3>
+        </div>
+        <div class="chapter-body">
+          <p>A token only needs a few facts, so the frame keeps them few and big.</p>
+          <ul class="case-list">
+            <li><strong>Might.</strong> The number players check most sits alone in the top corner.</li>
+            <li><strong>Type and name.</strong> "Token unit" and the name sit on one dark band, so it reads as a token instantly.</li>
+            <li><strong>Flavour.</strong> One line of text, kept low and out of the art's way.</li>
+            <li><strong>Frame.</strong> Thin corner brackets instead of a full border, leaving the art edge to edge.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section id="art" class="chapter">
+      <div class="chapter-head">
+        <div>
+          <h2>//03. Illustration</h2>
+          <h3 class="chapter-title">They do not rest. They do not hesitate.</h3>
+        </div>
+        <div class="chapter-body">
+          <p>The soldier is painted in loose, textured strokes: gold armour, a purple cloak and green gems, set against a radiant halo. The rays pull your eye to the helmet, and the low angle makes even a token feel imposing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cursor-label" id="cursorLabel" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
