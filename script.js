@@ -82,7 +82,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return Promise.race([Promise.all([...decodes, fonts]), timeout]);
         }
 
-        if (reduceMotion) {
+        // Only play the intro when arriving at the top of the page. Coming back
+        // to a section (e.g. index.html#work from a case study) shows it all at once.
+        const skipIntro = reduceMotion || (location.hash && location.hash !== "#top");
+
+        if (skipIntro) {
+            thumb.style.setProperty("--intro-dur", "0ms");
+            thumb.classList.add("arrive");
             textEls.forEach((el) => el.classList.add("in"));
         } else {
             thumb.style.setProperty("--intro-dur", DURATION + "ms");
