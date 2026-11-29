@@ -84,6 +84,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Only play the intro when arriving at the top of the page. Coming back
         // to a section (e.g. index.html#work from a case study) shows it all at once.
+        // A refresh always starts over at the top, so the intro plays again.
+        const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+        if (nav && nav.type === "reload") {
+            if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+            if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+            window.scrollTo({ top: 0, behavior: "instant" });
+        }
         const skipIntro = reduceMotion || (location.hash && location.hash !== "#top");
 
         if (skipIntro) {
