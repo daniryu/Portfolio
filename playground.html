@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="js-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Playground — Daniel Yoo</title>
+  <meta name="description" content="Paintings, drawings and side projects by Daniel Yoo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.replace("js-loading","js");</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">Daniel Y.</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="playground.html" aria-current="page">Playground</a>
+    </nav>
+  </header>
+
+  <main class="playground wrap">
+    <h1 class="playground-title">Playground</h1>
+    <p class="playground-intro">Paintings, drawings and side projects I've made along the way.</p>
+
+    <!-- Board: add a new piece by copying one <figure> and changing the image and caption.
+         Pieces flow top to bottom in columns, so order them however you like. -->
+    <div class="board">
+      <figure class="pin">
+        <img src="images/subject-painting.jpg" alt="Digital painting of a woman in a white lace dress and a large ruffled hat, resting her chin on gloved hands against a green background." width="2000" height="1600" loading="lazy">
+        <figcaption><span>Portrait in white</span>Digital painting</figcaption>
+      </figure>
+
+      <figure class="pin">
+        <img src="images/riftbound/sand-soldier-card.jpg" alt="Sand Soldier token card: a painted armoured soldier in a purple cloak holding a staff against a radiant halo." width="936" height="1290" loading="lazy">
+        <figcaption><span>Sand Soldier</span>Token card for Riftbound · <a href="riftbound.html">Case study</a></figcaption>
+      </figure>
+
+      <figure class="pin">
+        <img src="images/dutch-design-week/11-poster-fungi.jpg" alt="Poster: Dutch Design Week. in large black type over stacked photo strips of fungi ink cartridges and a petri dish, with 2025 repeated in yellow." width="676" height="957" loading="lazy">
+        <figcaption><span>Fungi ink poster</span>Dutch Design Week exploration · <a href="dutch-design-week.html">Case study</a></figcaption>
+      </figure>
+
+      <figure class="pin">
+        <img src="images/riftbound/process-2-sketch.jpg" alt="Rough sketch of the Sand Soldier in dark lines over warm beige blocks." width="916" height="1280" loading="lazy">
+        <figcaption><span>Sand Soldier sketch</span>Early sketch, Clip Studio Paint</figcaption>
+      </figure>
+
+      <figure class="pin">
+        <img src="images/riftbound/process-4-render.jpg" alt="Work-in-progress painting of the Sand Soldier's gold armour and green gem against a dark sky." width="916" height="1280" loading="lazy">
+        <figcaption><span>Sand Soldier, in progress</span>Rendering the armour</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <div class="cursor-label" id="cursorLabel" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

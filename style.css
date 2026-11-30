@@ -390,6 +390,131 @@ html.js .subject-thumb.arrive:hover img.on {
     visibility: visible;
 }
 
+/* Playground: a masonry board of art and side projects */
+.playground {
+    padding: max(150px, 18vh) 0 120px;
+}
+
+.playground-title {
+    margin: 0 0 12px;
+    font-size: var(--fs-display);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ink);
+}
+
+.playground-intro {
+    margin: 0 0 56px;
+    font-size: var(--fs-lead);
+    color: var(--body);
+}
+
+.board {
+    columns: 3 280px;
+    column-gap: 24px;
+}
+
+.pin {
+    break-inside: avoid;
+    margin: 0 0 32px;
+}
+
+.pin img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--placeholder);
+}
+
+.pin figcaption {
+    margin-top: 12px;
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.pin figcaption span {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.pin figcaption a {
+    color: var(--ink);
+    border-bottom: 1px solid currentColor;
+}
+
+.pin figcaption a:hover,
+.pin figcaption a:focus-visible {
+    color: var(--teal);
+}
+
+/* About page */
+.about {
+    min-height: 100vh;
+    padding: max(150px, 18vh) 0 120px;
+}
+
+.about-text p {
+    margin: 0 0 1.15em;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+.about .social {
+    margin-top: 48px;
+}
+
+.nav-links a[aria-current="page"] {
+    color: var(--ink);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Contact links on the About page: platform icon + name */
+.social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--fs-body);
+    color: var(--ink);
+    transition: color var(--fast) var(--ease-out);
+}
+
+.social svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    flex: none;
+}
+
+.social em {
+    font-style: normal;
+    color: var(--muted);
+}
+
+.social a:hover,
+.social a:focus-visible {
+    color: var(--teal);
+}
+
 /* Case study pages: the content uses the homepage column (.wrap), and the
    back link + section nav stay fixed at the left edge, under the brand */
 .case-rail {
@@ -518,9 +643,19 @@ html.js .subject-thumb.arrive:hover img.on {
     margin: 0 0 40px;
 }
 
+/* skill area under the project title */
+.case-title .case-skill {
+    display: block;
+    margin-top: 14px;
+    font-size: var(--fs-lead);
+    letter-spacing: 0;
+    line-height: 1.3;
+    color: var(--muted);
+}
+
 .case-meta {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 24px;
     margin: 0 0 40px;
     padding-top: 22px;
@@ -660,6 +795,43 @@ html.js .subject-thumb.arrive:hover img.on {
     color: var(--muted);
 }
 
+/* big outcome numbers */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+}
+
+.stats dt {
+    font-size: var(--fs-small);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.stats dd {
+    margin: 8px 0 0;
+    font-size: var(--fs-display);
+    line-height: 1;
+    color: var(--ink);
+}
+
+/* small screenshots shown near their real size, not stretched */
+.case-figure.case-small img {
+    width: min(100%, 360px);
+}
+
+/* a row of process steps, left to right */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 56px;
+}
+
 /* two images side by side */
 .pair {
     display: grid;
@@ -762,6 +934,14 @@ html.js .subject-thumb.arrive:hover img.on {
 
     .case-meta {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats dd {
+        font-size: clamp(32px, 10vw, 48px);
     }
 
     .chapter-head,
